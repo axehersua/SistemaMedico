@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SistemaMedico.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Label Text="Sistema de Registro de Pacientes"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="Blue" />
+
+            <Frame BackgroundColor="LightBlue" Padding="20">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Datos del Paciente"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Entry x:Name="EntryNombre"
+                           Placeholder="Nombre del paciente" />
+
+                    <Entry x:Name="EntryApellido"
+                           Placeholder="Apellido del paciente" />
+
+                    <Entry x:Name="EntryCedula"
+                           Placeholder="Número de cédula"
+                           Keyboard="Numeric" />
+
+                    <DatePicker x:Name="DatePickerNacimiento"
+                                Format="dd/MM/yyyy" />
+
+                    <Entry x:Name="EntryTelefono"
+                           Placeholder="Teléfono"
+                           Keyboard="Telephone" />
+
+                    <Picker x:Name="PickerMedico"
+                            Title="Seleccionar Médico">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Dr. Juan Pérez - Cardiología</x:String>
+                                <x:String>Dra. María González - Pediatría</x:String>
+                                <x:String>Dr. Carlos Rodríguez - Medicina General</x:String>
+                                <x:String>Dra. Ana López - Ginecología</x:String>
+                                <x:String>Dr. Luis Martínez - Traumatología</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Button Text="Guardar Paciente"
+                            BackgroundColor="Green"
+                            TextColor="White"
+                            Clicked="OnGuardarClicked" />
+
+                    <Button Text="Limpiar Formulario"
+                            BackgroundColor="Orange"
+                            TextColor="White"
+                            Clicked="OnLimpiarClicked" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="LightGreen" Padding="20">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Pacientes Registrados"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Button Text="Ver Todos los Pacientes"
+                            BackgroundColor="DarkGreen"
+                            TextColor="White"
+                            Clicked="OnVerPacientesClicked" />
+
+                    <ListView x:Name="ListViewPacientes"
+                              HeightRequest="300"
+                              HasUnevenRows="True">
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <StackLayout Padding="10" Spacing="5">
+
+                                        <Label Text="{Binding Nombre, StringFormat='Nombre: {0}'}"
+                                               FontAttributes="Bold" />
+
+                                        <Label Text="{Binding Apellido, StringFormat='Apellido: {0}'}" />
+
+                                        <Label Text="{Binding Cedula, StringFormat='Cédula: {0}'}" />
+
+                                        <Label Text="{Binding MedicoAsignado, StringFormat='Médico: {0}'}"
+                                               TextColor="Blue" />
+
+                                        <BoxView HeightRequest="1"
+                                                 BackgroundColor="Gray" />
+
+                                    </StackLayout>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+
+                    </ListView>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
